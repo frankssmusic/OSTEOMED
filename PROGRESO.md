@@ -3,7 +3,8 @@
 ## Estado actual
 - **Publicado:** landing "Próximamente" (`src/App.jsx`).
 - **Hecho, sin publicar:** sitio completo en `src/pages/Home.jsx` + `src/components/` (se activa reemplazando `App.jsx` por `App.original..jsx`).
-- **2026-12-16:** auditoría con `web-design-guidelines` y corrección de casi todos los hallazgos en la landing y en el sitio completo: contraste, etiquetas del formulario, botones convertidos en enlaces, anclas del menú, menú móvil accesible, pausa y movimiento reducido en los videos, dimensiones y carga diferida de imágenes, enlaces `tel:`/`mailto:`, mensajes de estado accesibles, fuentes cargadas una sola vez y favicon. Verificado en el navegador (escritorio y celular). Sin commit todavía.
+- **2026-12-16:** auditoría con `web-design-guidelines` y corrección de casi todos los hallazgos en la landing y en el sitio completo: contraste, etiquetas del formulario, botones convertidos en enlaces, anclas del menú, menú móvil accesible, pausa y movimiento reducido en los videos, dimensiones y carga diferida de imágenes, enlaces `tel:`/`mailto:`, mensajes de estado accesibles, fuentes cargadas una sola vez y favicon. Verificado en el navegador (escritorio y celular). Commit `68beb75` subido a `master` en GitHub el 2026-12-16.
+- **2026-12-16:** crítica con `critica-diseno` del sitio completo (leída del código, sin verlo renderizado): 21/40, nivel Aceptable. Prioridades: el formulario no impide pedir hora en domingo, sábado en la mañana ni de 12:00 a 15:00; "Solicitar Hora" no avisa que se envía por WhatsApp y borra el formulario; la galería de "Nuestras Instalaciones" es de stock; no hay mapa y la dirección no tiene enlace; `Convenios.jsx` existe pero no se usa. Sin corregir: espera la decisión del cliente.
 - **Pendiente:** lo listado en Próximo paso.
 
 ## Decisiones
