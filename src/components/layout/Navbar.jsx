@@ -1,57 +1,75 @@
 // src/components/layout/Navbar.jsx
 import React, { useState } from 'react';
-import { Menu, X, Phone } from 'lucide-react'; // Asumiendo Lucide React instalado
+import { Menu, X, Phone } from 'lucide-react';
+
+const LOGO = 'https://res.cloudinary.com/dhl87xrhg/image/upload/v1777942986/logo_osteomed_tivogg.png';
+const TEL_URGENCIAS = 'tel:+56994769217';
+
+const enlaces = [
+  { href: '#especialidades', label: 'Especialidades' },
+  { href: '#horarios', label: 'Horarios' },
+  { href: '#ubicacion', label: 'Ubicación' },
+  { href: '#contacto', label: 'Contacto' },
+];
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const cerrar = () => setIsOpen(false);
 
   return (
-    <nav className="bg-primary-dark text-white sticky top-0 z-50 shadow-lg">
+    <nav aria-label="Principal" className="bg-primary-dark text-white sticky top-0 z-50 shadow-lg">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
-          <div className="flex-shrink-0">
-            <img src="https://res.cloudinary.com/dhl87xrhg/image/upload/v1777942986/logo_osteomed_tivogg.png" alt="OSTEOMED" style={{ height: '65px', objectFit: 'contain' }} />
-          </div>
+          <a href="#inicio" className="flex-shrink-0 rounded-md" onClick={cerrar}>
+            <img src={LOGO} alt="OSTEOMED, ir al inicio" width="68" height="48" className="h-12 w-auto object-contain" />
+          </a>
 
           {/* Desktop Menu */}
           <div className="hidden md:block">
             <div className="ml-10 flex items-baseline space-x-4">
-              <a href="#especialidades" className="hover:text-primary-light px-3 py-2 rounded-md text-sm font-medium transition-colors">
-                Especialidades
-              </a>
-              <a href="#horarios" className="hover:text-primary-light px-3 py-2 rounded-md text-sm font-medium transition-colors">
-                Horarios
-              </a>
-              <a href="#ubicacion" className="hover:text-primary-light px-3 py-2 rounded-md text-sm font-medium transition-colors">
-                Ubicación
-              </a>
-              <a href="#contacto" className="hover:text-primary-light px-3 py-2 rounded-md text-sm font-medium transition-colors">
-                Contacto
-              </a>
+              {enlaces.map((e) => (
+                <a
+                  key={e.href}
+                  href={e.href}
+                  className="hover:text-primary-light px-3 py-2 rounded-md text-sm font-medium transition-colors"
+                >
+                  {e.label}
+                </a>
+              ))}
             </div>
           </div>
 
-          {/* Urgencias Badge */}
-          <div className="hidden md:flex items-center bg-emergency text-white px-3 py-1 rounded-full text-xs font-medium animate-pulse">
-            <Phone className="w-4 h-4 mr-1" />
+          {/* Urgencias */}
+          <a
+            href={TEL_URGENCIAS}
+            className="hidden md:flex items-center bg-emergency hover:bg-red-800 text-white px-3 py-1 rounded-full text-xs font-medium motion-safe:animate-pulse transition-colors"
+          >
+            <Phone aria-hidden="true" className="w-4 h-4 mr-1" />
             Urgencias Dentales
-          </div>
+          </a>
 
-          {/* CTA Button */}
+          {/* CTA */}
           <div className="hidden md:block">
-            <button className="bg-white text-primary-dark px-4 py-2 rounded-md text-sm font-medium hover:bg-gray-100 transition-colors">
+            <a
+              href="#agenda"
+              className="inline-block bg-white text-primary-dark px-4 py-2 rounded-md text-sm font-medium hover:bg-primary-pale transition-colors"
+            >
               Agendar Hora
-            </button>
+            </a>
           </div>
 
           {/* Mobile menu button */}
           <div className="md:hidden">
             <button
+              type="button"
               onClick={() => setIsOpen(!isOpen)}
-              className="bg-primary-dark inline-flex items-center justify-center p-2 rounded-md text-white hover:text-primary-light hover:bg-primary focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white"
+              aria-label={isOpen ? 'Cerrar menú' : 'Abrir menú'}
+              aria-expanded={isOpen}
+              aria-controls="menu-movil"
+              className="bg-primary-dark inline-flex items-center justify-center p-2 rounded-md text-white hover:bg-primary-deeper transition-colors"
             >
-              {isOpen ? <X className="block h-6 w-6" /> : <Menu className="block h-6 w-6" />}
+              {isOpen ? <X aria-hidden="true" className="block h-6 w-6" /> : <Menu aria-hidden="true" className="block h-6 w-6" />}
             </button>
           </div>
         </div>
@@ -59,27 +77,33 @@ const Navbar = () => {
 
       {/* Mobile Menu */}
       {isOpen && (
-        <div className="md:hidden">
-          <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-primary-light">
-            <a href="#especialidades" className="text-white block px-3 py-2 rounded-md text-base font-medium hover:bg-primary-dark">
-              Especialidades
+        <div id="menu-movil" className="md:hidden">
+          <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-primary-deeper">
+            {enlaces.map((e) => (
+              <a
+                key={e.href}
+                href={e.href}
+                onClick={cerrar}
+                className="text-white block px-3 py-3 rounded-md text-base font-medium hover:bg-primary-dark"
+              >
+                {e.label}
+              </a>
+            ))}
+            <a
+              href={TEL_URGENCIAS}
+              onClick={cerrar}
+              className="bg-emergency hover:bg-red-800 text-white px-3 py-3 rounded-md text-base font-medium flex items-center"
+            >
+              <Phone aria-hidden="true" className="w-4 h-4 mr-2" />
+              Urgencias Dentales: llamar
             </a>
-            <a href="#horarios" className="text-white block px-3 py-2 rounded-md text-base font-medium hover:bg-primary-dark">
-              Horarios
-            </a>
-            <a href="#ubicacion" className="text-white block px-3 py-2 rounded-md text-base font-medium hover:bg-primary-dark">
-              Ubicación
-            </a>
-            <a href="#contacto" className="text-white block px-3 py-2 rounded-md text-base font-medium hover:bg-primary-dark">
-              Contacto
-            </a>
-            <div className="bg-emergency text-white px-3 py-2 rounded-md text-sm font-medium flex items-center">
-              <Phone className="w-4 h-4 mr-2" />
-              Urgencias Dentales
-            </div>
-            <button className="bg-white text-primary-dark block w-full px-3 py-2 rounded-md text-base font-medium hover:bg-gray-100">
+            <a
+              href="#agenda"
+              onClick={cerrar}
+              className="bg-white text-primary-dark block w-full text-center px-3 py-3 rounded-md text-base font-medium hover:bg-primary-pale"
+            >
               Agendar Hora
-            </button>
+            </a>
           </div>
         </div>
       )}

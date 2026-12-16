@@ -2,6 +2,15 @@
 import React from 'react';
 import { galeria } from '../../constants/data';
 
+// Etiqueta siempre visible (también en celular y con teclado)
+const Etiqueta = ({ texto, grande }) => (
+  <div
+    className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-primary-deeper/90 to-transparent"
+  >
+    <span className={`text-white font-semibold ${grande ? 'text-xl' : 'text-sm'}`}>{texto}</span>
+  </div>
+);
+
 const Galeria = () => {
   return (
     <section className="py-16 bg-white">
@@ -10,41 +19,36 @@ const Galeria = () => {
           <h2 className="text-4xl font-display font-semibold text-gray-700 mb-4">
             Nuestras Instalaciones
           </h2>
-          <p className="text-base text-gray-500 max-w-2xl mx-auto">
-            Fotos reales del centro se integran en fase de producción
-          </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {/* Foto grande izquierda */}
-          <div className="md:col-span-2 relative group overflow-hidden rounded-lg">
+          <figure className="md:col-span-2 relative group overflow-hidden rounded-lg">
             <img
               src={galeria[0].imagen}
               alt={galeria[0].label}
-              className="w-full h-96 object-cover group-hover:scale-105 transition-transform duration-300"
+              width="800"
+              height="533"
+              loading="lazy"
+              className="w-full h-96 object-cover motion-safe:group-hover:scale-105 transition-transform duration-300"
             />
-            <div className="absolute inset-0 bg-slate bg-opacity-0 group-hover:bg-opacity-60 transition-all duration-300 flex items-center justify-center">
-              <span className="text-white text-xl font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                {galeria[0].label}
-              </span>
-            </div>
-          </div>
+            <Etiqueta texto={galeria[0].label} grande />
+          </figure>
 
           {/* Grid de 4 fotos pequeñas derecha */}
           <div className="grid grid-cols-2 gap-4">
-            {galeria.slice(1).map((item, index) => (
-              <div key={index} className="relative group overflow-hidden rounded-lg">
+            {galeria.slice(1).map((item) => (
+              <figure key={item.label} className="relative group overflow-hidden rounded-lg">
                 <img
                   src={item.imagen}
                   alt={item.label}
-                  className="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-300"
+                  width="800"
+                  height="533"
+                  loading="lazy"
+                  className="w-full h-44 object-cover motion-safe:group-hover:scale-105 transition-transform duration-300"
                 />
-                <div className="absolute inset-0 bg-slate bg-opacity-0 group-hover:bg-opacity-60 transition-all duration-300 flex items-center justify-center">
-                  <span className="text-white text-sm font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-center">
-                    {item.label}
-                  </span>
-                </div>
-              </div>
+                <Etiqueta texto={item.label} />
+              </figure>
             ))}
           </div>
         </div>

@@ -59,22 +59,27 @@ export const convenios = [
 export const galeria = [
   {
     label: "Recepción",
-    imagen: "https://images.unsplash.com/photo-1582750433449-648ed127bb54?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", // Placeholder
+    // Unsplash (Licencia Unsplash): Martha Dominguez de Gouveia — unsplash.com/es/fotos/nMyM7fxpokE
+    imagen: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=533&q=80", // Placeholder
   },
   {
     label: "Box dental",
-    imagen: "https://images.unsplash.com/photo-1606811951340-0117c5a0c8e7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", // Placeholder
+    // Unsplash (Licencia Unsplash): Benyamin Bohlouli — unsplash.com/es/fotos/e7MJLM5VGjY
+    imagen: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=533&q=80", // Placeholder
   },
   {
     label: "Equipos",
-    imagen: "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", // Placeholder
+    // Unsplash (Licencia Unsplash): Katarzyna Zygnerska — unsplash.com/es/fotos/98eodnv1abo
+    imagen: "https://images.unsplash.com/photo-1771442873038-dda05b6ca447?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=533&q=80", // Placeholder
   },
   {
     label: "Box consulta",
-    imagen: "https://images.unsplash.com/photo-1559757175-0eb30cd8c063?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", // Placeholder
+    // Unsplash (Licencia Unsplash): Vitaly Gariev — unsplash.com/es/fotos/MJmsLpeHPfg
+    imagen: "https://images.unsplash.com/photo-1758691462863-9e1b8a863140?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=533&q=80", // Placeholder
   },
   {
     label: "Área dental",
-    imagen: "https://images.unsplash.com/photo-1606811951340-0117c5a0c8e7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", // Placeholder
+    // Unsplash (Licencia Unsplash): Katarzyna Zygnerska — unsplash.com/es/fotos/44jaETSVX2I
+    imagen: "https://images.unsplash.com/photo-1728342057953-94bfad8f0e7e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=533&q=80", // Placeholder
   },
 ];

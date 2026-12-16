@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=Inter:wght@300;400;500;600&display=swap');
+/* Las fuentes se cargan una sola vez desde index.html */
 
 @tailwind base;
 @tailwind components;
@@ -26,6 +26,16 @@
 }
 
 /* Base global */
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 body {
   font-family: 'Inter', sans-serif;
   color: var(--text-dark);
@@ -35,4 +45,41 @@ body {
 
 h1, h2, h3, h4, h5, h6 {
   font-family: 'Sora', sans-serif;
+  text-wrap: balance;
+}
+
+a, button {
+  touch-action: manipulation;
+}
+
+/* Foco visible y consistente en todo el sitio */
+:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Que la barra fija no tape el destino de las anclas */
+[id] {
+  scroll-margin-top: 5rem;
+}
+
+/* Hero: capas de video con fundido */
+.video-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 800ms ease-in-out;
+}
+.video-active   { opacity: 1; z-index: 2; }
+.video-inactive { opacity: 0; z-index: 1; }
+
+/* Movimiento reducido: sin animaciones ni transiciones largas */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

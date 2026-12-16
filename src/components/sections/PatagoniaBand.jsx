@@ -5,6 +5,7 @@ const PatagoniaBand = () => {
   return (
     <section className="relative text-white" style={{ minHeight: '420px', display: 'flex', alignItems: 'center' }}>
       <div
+        aria-hidden="true"
         className="absolute inset-0"
         style={{
           backgroundImage: `url('https://res.cloudinary.com/dhl87xrhg/image/upload/v1777944902/Punta_Arenas_htrgrr.jpg')`,
@@ -14,7 +15,8 @@ const PatagoniaBand = () => {
       />
       {/* Overlay igual al anterior pero respetando los colores del cielo */}
       <div
-        className="absolute inset-0 bg-slate"
+        aria-hidden="true"
+        className="absolute inset-0 bg-primary-deeper"
         style={{ opacity: 0.55 }}
       />
       <div className="relative z-10 text-center max-w-4xl mx-auto px-4 w-full">
@@ -35,7 +37,7 @@ const PatagoniaBand = () => {
             fontSize: '14px',
             letterSpacing: '0.18em',
             textTransform: 'uppercase',
-            color: 'rgba(255,255,255,0.75)',
+            color: 'rgba(255,255,255,0.9)',
             fontFamily: 'Inter, sans-serif',
             fontWeight: 500,
           }}

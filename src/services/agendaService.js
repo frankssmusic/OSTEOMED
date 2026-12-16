@@ -28,7 +28,7 @@ function enviarWhatsApp(formData) {
   const texto = `Hola, soy ${nombre}. Teléfono: ${telefono}. Quiero agendar una hora en ${especialidad} para el ${fecha} a las ${horario}. ${mensaje || ''}`;
   const url = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(texto)}`;
   window.open(url, '_blank');
-  return { success: true, message: 'Abriendo WhatsApp...' };
+  return { success: true, message: 'Abrimos WhatsApp con tu solicitud. Presiona enviar en WhatsApp para completarla.' };
 }
 
 // Función para enviar por email (placeholder)

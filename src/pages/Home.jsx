@@ -12,13 +12,21 @@ import PatagoniaBand from '../components/sections/PatagoniaBand';
 const Home = () => {
   return (
     <div className="min-h-screen">
+      <a
+        href="#contenido"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-white focus:text-primary-dark focus:px-4 focus:py-2 focus:rounded-md focus:shadow-lg"
+      >
+        Saltar al contenido
+      </a>
       <Navbar />
-      <Hero />
-      <Galeria />
-      <Especialidades />
-      <Urgencias />
-      <Agenda />
-      <PatagoniaBand />
+      <main id="contenido">
+        <Hero />
+        <Galeria />
+        <Especialidades />
+        <Urgencias />
+        <Agenda />
+        <PatagoniaBand />
+      </main>
       <Footer />
     </div>
   );
